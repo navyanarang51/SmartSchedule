@@ -1,408 +1,310 @@
 # SmartSchedule
 ### Automated Timetable Management & Conflict Detection System
 
-**A Java-based timetable management application with MySQL database integration, automated scheduling validation, and persistent data storage.**
+SmartSchedule is a Java-based timetable management application designed to simplify academic scheduling through automated conflict detection, database integration, and efficient timetable organization.
+
+The application allows users to create, view, update, delete, and search timetable entries while identifying scheduling conflicts involving teachers, classrooms, and student groups.
+
+Built using **Core Java, Object-Oriented Programming, Java Collections, JDBC, and MySQL**, SmartSchedule demonstrates the practical implementation of software engineering concepts in a real-world academic scheduling system.
 
 ---
 
-## 📌 Project Overview
-
-SmartSchedule is an automated timetable management system developed using Java and MySQL. It is designed to simplify academic timetable management by providing functionality to create, view, update, search, and delete timetable entries.
-
-Traditional timetable management can involve overlapping classes, classroom allocation issues, teacher scheduling conflicts, and inefficient record management.
-
-SmartSchedule addresses these challenges through automated conflict detection and centralized database management.
-
-The application uses Object-Oriented Programming principles, JDBC connectivity, and a structured Data Access Object (DAO) architecture to provide a reliable and maintainable solution.
-
-## 🎯 Objectives
-
-- Simplify academic timetable management.
-- Detect scheduling conflicts before saving timetable entries.
-- Maintain organized records of teachers, subjects, classrooms, and student groups.
-- Provide efficient timetable searching and sorting.
-- Store timetable records permanently using MySQL.
-- Identify available time slots.
-- Support timetable data export.
-- Demonstrate practical implementation of Java OOP and database concepts.
-
-## ✨ Features
+## Key Features
 
 ### 1. Timetable Management
 - Add new timetable entries.
-- View all stored timetable records.
-- Update existing timetable entries.
-- Delete timetable records.
-- Automatically generate unique record IDs.
+- View all scheduled classes.
+- Update existing timetable records.
+- Delete timetable entries.
+- Search entries using teacher names, teacher IDs, subjects, rooms, and student groups.
 
 ### 2. Automated Conflict Detection
 
-The system validates timetable entries before saving them.
+SmartSchedule automatically checks for scheduling conflicts before adding or updating timetable entries.
 
-It identifies three major types of scheduling conflicts:
+It identifies:
 
-| Conflict Type | Description |
-|---|---|
-| Teacher Conflict | Detects overlapping schedules assigned to the same teacher. |
-| Classroom Conflict | Prevents multiple classes from using the same classroom simultaneously. |
-| Student Group Conflict | Detects overlapping classes assigned to the same student group. |
+- **Teacher Conflicts:** Prevents the same teacher from being assigned to overlapping classes.
+- **Classroom Conflicts:** Detects multiple classes scheduled in the same room at overlapping times.
+- **Student Group Conflicts:** Identifies overlapping classes assigned to the same student group.
 
-Conflicting entries are rejected to maintain timetable consistency.
+The system uses time-interval overlap checking to validate timetable entries.
 
-### 3. Database Integration
-- MySQL database connectivity using JDBC.
-- Dedicated DAO layer for database operations.
-- SQL-based CRUD functionality.
-- Prepared statements for database queries.
-- Automatic loading of saved timetable records at application startup.
-- Persistent storage across application restarts.
+### 3. Free Slot Detection
 
-### 4. Search and Sorting
-- Search timetable entries using relevant information.
-- Sort entries by day and starting time.
-- Display schedules for individual days.
-- Group timetable records by teacher.
-- Retrieve unique subjects.
+- Identifies available time slots for a particular student group.
+- Supports day-wise timetable analysis.
+- Displays available slots within the configured 09:00–17:00 scheduling window.
 
-### 5. Free Slot Detection
-- Analyze existing timetable schedules.
-- Identify available time slots.
-- Help organize academic schedules more efficiently.
+### 4. Database Integration
 
-### 6. CSV Export
+SmartSchedule uses MySQL for persistent data storage.
+
+- JDBC-based database connectivity.
+- PreparedStatement-based SQL operations.
+- Automatic loading of existing timetable records.
+- Database-backed Create, Read, Update, and Delete operations.
+- Automatic generation of timetable entry IDs.
+
+### 5. CSV Export
+
 - Export timetable records into CSV format.
-- Generate structured and portable timetable data.
-- Allow exported records to be accessed through spreadsheet applications.
+- Includes teacher, subject, classroom, timing, and student group information.
+- Handles commas, quotation marks, and null values.
+- Supports opening exported data in spreadsheet applications.
+
+### 6. Timetable Organization
+
+- Sort timetable entries by day and starting time.
+- Retrieve entries for a particular day.
+- Identify unique subjects.
+- Group timetable entries by teacher.
 
 ---
 
-## 🛠️ Technology Stack
+## Technology Stack
 
-| Technology | Usage |
+| Technology | Purpose |
 |---|---|
 | Java | Core application development |
-| Object-Oriented Programming | Application design and structure |
-| JDBC | Database connectivity |
 | MySQL | Relational database management |
-| MySQL Workbench | Database administration |
-| Maven | Dependency management |
+| JDBC | Java-MySQL connectivity |
+| Maven | Dependency management and project build |
+| Java Collections Framework | Managing timetable records |
+| Java Streams API | Searching, sorting, filtering, and grouping |
+| CSV | Timetable data export |
 | IntelliJ IDEA | Development environment |
-| CSV | Data export |
-
-### External Dependency
-
-The project uses MySQL Connector/J:
-
-```xml
-<dependency>
-    <groupId>com.mysql</groupId>
-    <artifactId>mysql-connector-j</artifactId>
-    <version>9.5.0</version>
-</dependency>
-```
 
 ---
 
-## 🏗️ System Architecture
+## Project Architecture
 
-SmartSchedule follows a layered architecture that separates user interaction, business logic, and database operations.
-
-### Architecture Diagram
+The application follows a modular, layered structure to separate data models, database operations, business logic, and user interaction.
 
 ```text
-                 USER
-                   |
-                   v
-             Main.java
-          (Terminal Interface)
-                   |
-                   v
-          TimetableService
-           (Business Logic)
-                   |
-          +--------+--------+
-          |                 |
-          v                 v
-   Conflict Detection   TimetableDAO
-                        (Data Access)
-                             |
-                             v
-                        DBConnection
-                             |
-                             v
-                         MySQL DB
+SmartSchedule/
+│
+├── src/
+│   └── main/
+│       └── java/
+│           └── com/
+│               └── smartschedule/
+│                   │
+│                   ├── Main.java
+│                   │
+│                   ├── model/
+│                   │   ├── Person.java
+│                   │   ├── Student.java
+│                   │   ├── Teacher.java
+│                   │   ├── Subject.java
+│                   │   └── TimetableEntry.java
+│                   │
+│                   ├── DAO/
+│                   │   └── TimetableDAO.java
+│                   │
+│                   ├── service/
+│                   │   └── TimetableService.java
+│                   │
+│                   ├── exception/
+│                   │   └── TimetableConflictException.java
+│                   │
+│                   ├── file/
+│                   │   └── CSVHandler.java
+│                   │
+│                   └── util/
+│                       └── DBConnection.java
+│
+├── pom.xml
+├── README.md
+└── .gitignore
 ```
 
-### Project Components
+---
 
-| Component | Description |
-|---|---|
-| `Main.java` | Handles the terminal interface, menu options, and user interaction. |
-| `TimetableService.java` | Contains timetable business logic, validation, and scheduling operations. |
-| `TimetableDAO.java` | Performs database operations such as INSERT, SELECT, UPDATE, and DELETE. |
-| `DBConnection.java` | Manages JDBC connectivity with MySQL. |
-| `TimetableEntry.java` | Represents an individual timetable record. |
-| `Person.java` | Abstract parent class representing a person. |
-| `Teacher.java` | Extends Person and stores teacher-specific information. |
-| `Subject.java` | Represents subject details and subject codes. |
-| `TimetableConflictException.java` | Handles timetable scheduling conflicts through a custom exception. |
+## Application Workflow
+
+1. The application establishes a connection with the MySQL database.
+2. Existing timetable records are retrieved through the DAO layer.
+3. Users interact with the application through a menu-driven console interface.
+4. Timetable operations are processed by the service layer.
+5. Conflict detection validates scheduling constraints.
+6. Valid changes are persisted in the MySQL database.
+7. Users can search, organize, and export timetable records.
 
 ---
 
-## 🧠 Object-Oriented Programming Concepts
+## Database Structure
 
-SmartSchedule demonstrates the practical application of core Java OOP concepts.
+The application uses a MySQL database named:
 
-### 1. Encapsulation
-Model classes encapsulate their data using access modifiers and provide controlled access through constructors and getter methods.
+` timetable_db `
 
-### 2. Inheritance
-The `Teacher` class inherits common attributes and behavior from the abstract `Person` class.
-
-### 3. Abstraction
-The abstract `Person` class defines a common structure and requires subclasses to implement specific behavior.
-
-### 4. Polymorphism
-Method overriding is demonstrated through methods such as `getDetails()` in subclasses.
-
-### 5. Comparable Interface
-`TimetableEntry` implements `Comparable<TimetableEntry>` to define natural ordering based on the day and starting time.
-
-### 6. Exception Handling
-Custom exception handling is used to detect and communicate scheduling conflicts and invalid operations.
-
-### 7. DAO Design Pattern
-The Data Access Object pattern separates database operations from business logic, improving maintainability and code organization.
-
----
-
-## 🗄️ Database Design
-
-**Database:** `timetable_db`
-
-**Main Table:** `timetable_entries`
-
-The database stores timetable information using the following attributes:
+### Table: timetable_entries
 
 | Column | Description |
 |---|---|
-| `id` | Unique timetable entry ID (Primary Key) |
-| `student_group` | Assigned student group |
-| `teacher` | Teacher name |
-| `subject` | Subject name |
-| `classroom` | Assigned classroom |
-| `class_day` | Scheduled day |
-| `start_time` | Class starting time |
-| `end_time` | Class ending time |
-| `teacher_id` | Teacher identifier |
-| `department` | Teacher's department |
-| `subject_code` | Subject identification code |
+| id | Unique timetable entry identifier |
+| student_group | Assigned student group |
+| teacher | Teacher name |
+| subject | Subject name |
+| classroom | Assigned classroom |
+| class_day | Day of the scheduled class |
+| start_time | Class starting time |
+| end_time | Class ending time |
+| teacher_id | Teacher identifier |
+| department | Teacher department |
+| subject_code | Subject identifier |
 
-The `id` column uses `AUTO_INCREMENT` to generate unique identifiers for new timetable entries.
-
-### Database Operations
-
-The application supports the following database operations:
-
-- `INSERT` – Add timetable entries.
-- `SELECT` – Retrieve timetable records.
-- `UPDATE` – Modify existing entries.
-- `DELETE` – Remove timetable entries.
+The `id` column is configured as an auto-incrementing primary key.
 
 ---
 
-## ⚙️ Installation & Setup
+## Java Concepts Implemented
+
+SmartSchedule incorporates several important Java programming concepts:
+
+- **Object-Oriented Programming:** Encapsulation, inheritance, abstraction, and polymorphism.
+- **Collections Framework:** ArrayList, List, Set, and Map.
+- **Java Streams API:** Filtering, sorting, mapping, and grouping operations.
+- **Comparable Interface:** Custom timetable sorting.
+- **Exception Handling:** Custom checked exceptions and runtime error handling.
+- **JDBC:** Database connectivity and SQL execution.
+- **File Handling:** BufferedReader, BufferedWriter, and CSV generation.
+- **Java Date and Time API:** DayOfWeek and LocalTime for scheduling operations.
+- **Generic Programming:** Reusable lookup functionality.
+
+---
+
+## Setup and Installation
 
 ### Prerequisites
 
-Ensure the following tools are available:
+Make sure the following are installed:
 
-- Java Development Kit (JDK)
-- IntelliJ IDEA or another Java IDE
+- Java Development Kit (JDK 17 or later)
 - MySQL Server
-- MySQL Workbench
-- Maven support
+- IntelliJ IDEA or another Java IDE
+- Apache Maven
 
 ### 1. Clone the Repository
 
 ```bash
-git clone <repository-url>
+git clone <YOUR_REPOSITORY_URL>
 ```
 
-Navigate into the project directory:
+### 2. Navigate to the Project
 
 ```bash
 cd SmartSchedule
 ```
 
-### 2. Configure the Database
+### 3. Configure the Database
 
-Create the database in MySQL Workbench:
+Create the database in MySQL:
 
 ```sql
 CREATE DATABASE timetable_db;
 ```
 
-Select the database:
+Create the required table:
 
 ```sql
 USE timetable_db;
-```
 
-Create the timetable table:
-
-```sql
 CREATE TABLE timetable_entries (
-    id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
-    student_group VARCHAR(100),
-    teacher VARCHAR(100),
-    subject VARCHAR(100),
-    classroom VARCHAR(100),
-    class_day VARCHAR(20),
-    start_time TIME,
-    end_time TIME,
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    student_group VARCHAR(100) NOT NULL,
+    teacher VARCHAR(100) NOT NULL,
+    subject VARCHAR(100) NOT NULL,
+    classroom VARCHAR(100) NOT NULL,
+    class_day VARCHAR(20) NOT NULL,
+    start_time TIME NOT NULL,
+    end_time TIME NOT NULL,
     teacher_id VARCHAR(50),
     department VARCHAR(100),
     subject_code VARCHAR(50)
 );
 ```
 
-**Note:** If the database and table already exist, use the existing schema instead of recreating or overwriting them. Ensure that the column names and data types are compatible with the application.
+### 4. Configure Database Connectivity
 
-### 3. Configure Database Connectivity
+Configure the MySQL connection in `DBConnection.java` using environment variables or your local configuration.
 
-Update the local database connection settings in `DBConnection.java` to match the MySQL installation.
+Required configuration:
 
-The application expects a MySQL database named `timetable_db` running locally on the configured connection endpoint.
+- Database URL
+- Database username
+- Database password
 
-### 4. Resolve Dependencies
+Do not commit credentials or private configuration files to the repository.
 
-Open the project in IntelliJ IDEA and allow Maven to download the required dependencies.
-
-Alternatively, use:
+### 5. Build the Project
 
 ```bash
 mvn clean install
 ```
 
-### 5. Run the Application
+### 6. Run the Application
 
-Navigate to:
+Run `Main.java` from your IDE.
+
+---
+
+## Application Menu
 
 ```text
-src/main/java/com/smartschedule/Main.java
+========== SMARTSCHEDULE ==========
+
+1. Add timetable entry
+2. View timetable
+3. Update timetable entry
+4. Delete timetable entry
+5. Search timetable
+6. Find free slots
+7. Export timetable to CSV
+0. Exit
+
+Enter choice:
 ```
 
-Run `Main.java` to launch the application.
+---
 
-On successful database connectivity, the application loads the existing timetable records and displays the main menu.
+## Error Handling and Validation
+
+SmartSchedule includes validation mechanisms to improve data consistency and application reliability.
+
+- Prevents empty required fields.
+- Validates timetable start and end times.
+- Rejects invalid day values.
+- Prevents overlapping scheduling assignments.
+- Handles database operation failures.
+- Handles file-related exceptions during CSV export.
+- Uses prepared statements for database operations.
 
 ---
 
-## 🖥️ Application Workflow
+## Future Enhancements
 
-The application provides a menu-driven terminal interface.
+Potential improvements include:
 
-| Operation | Functionality |
-|---|---|
-| Add Entry | Create a timetable record |
-| View Timetable | Display stored records |
-| Update Entry | Modify an existing record |
-| Delete Entry | Remove a record |
-| Search | Find matching timetable entries |
-| Free Slots | Identify available time slots |
-| CSV Export | Export timetable information |
-| Exit | Close the application |
-
-### General Workflow
-
-1. Launch the application.
-2. Establish a connection with the MySQL database.
-3. Load existing timetable records.
-4. Select an operation from the terminal menu.
-5. Enter the required timetable information.
-6. Validate the entry for scheduling conflicts.
-7. Save valid changes to the database.
-8. Display the updated timetable information.
-
----
-
-## 🔍 Testing & Validation
-
-The following test scenarios can be used to validate the application's functionality.
-
-| Test Case | Expected Result |
-|---|---|
-| Add a valid timetable entry | Entry is saved successfully. |
-| Add an overlapping classroom entry | Classroom conflict is detected. |
-| Add an overlapping student group entry | Student-group conflict is detected. |
-| Add an overlapping teacher entry | Teacher conflict is detected when matching teacher identifiers are available. |
-| Update an existing entry | Database record is updated. |
-| Delete an existing entry | Database record is deleted. |
-| Restart the application | Previously stored records are loaded. |
-| Search for an existing record | Matching records are displayed. |
-| Export timetable data | CSV file is generated. |
-
----
-
-## 🔐 Reliability & Data Management
-
-SmartSchedule incorporates several practices to improve application reliability:
-
-- Prepared statements for database operations.
-- Separation of business logic and data access.
-- Input validation before processing timetable records.
-- Custom exception handling for scheduling conflicts.
-- Database-generated unique identifiers.
-- Persistent storage through MySQL.
-- Structured model classes for timetable data.
-
----
-
-## 🚀 Future Enhancements
-
-The project can be extended with additional capabilities:
-
-- Graphical User Interface using Java Swing or JavaFX.
-- Automated timetable generation.
-- Advanced scheduling algorithms.
+- Graphical user interface using Java Swing or JavaFX.
 - Role-based access for administrators, teachers, and students.
-- Classroom availability optimization.
-- PDF timetable generation.
-- Weekly timetable visualization.
-- Notification and reminder functionality.
-- Reporting and scheduling analytics.
-- Cloud-based database integration.
+- Advanced timetable generation algorithms.
+- Automated timetable optimization.
+- Weekly and monthly timetable reports.
+- Advanced filtering and reporting.
+- Enhanced scheduling constraints and validation.
 
 ---
 
-## 📚 Learning Outcomes
+## Project Highlights
 
-This project provides practical exposure to:
+SmartSchedule brings together Java programming, relational database management, and practical scheduling logic in one integrated application.
 
-- Java programming and application development.
-- Object-Oriented Programming principles.
-- Inheritance, abstraction, and polymorphism.
-- Comparable interface and collection handling.
-- JDBC database connectivity.
-- MySQL and SQL CRUD operations.
-- DAO design pattern.
-- Exception handling and input validation.
-- Database-integrated application architecture.
-- Software testing and debugging.
+Its modular architecture separates responsibilities across different layers, while database persistence ensures that timetable records remain available between application sessions.
+
+The project demonstrates how fundamental Java concepts and database technologies can be combined to develop a practical academic management solution.
 
 ---
 
-## 📄 License
-
-This project is developed for educational and learning purposes.
-
----
-
-<p align="center">
-
-### SmartSchedule
-
-**Organize Smarter. Schedule Better. Detect Conflicts Automatically.**
-
-</p>
+**SmartSchedule | Automated Timetable Management & Conflict Detection System**
